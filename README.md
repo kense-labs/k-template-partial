@@ -1,6 +1,6 @@
 # k-template-partial
 
-K0375 · 局部模板加载 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0375 · 局部模板加载 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 局部模板包含引擎 ({{> name}})，支持注册表按名加载、循环引用检测与递归深度预算控制。
 
@@ -11,7 +11,7 @@ K0375 · 局部模板加载 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import template_partial;`：
 
 ```sh
-k add kense-labs/k-template-partial --version "^0.1.0"
+k add kense-labs/k-template-partial --version "^0.1.1"
 k lock
 k audit
 ```
