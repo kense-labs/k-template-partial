@@ -1,7 +1,7 @@
 namespace template_partial;
 
 import std;
-import .internal.core;
+import .internal.template_partial_core;
 
 struct PartialDef {
     name: u8[..23] = "",
@@ -54,7 +54,7 @@ fn load_partial(reg: Registry&, entry_name: const u8[:], max_depth: i64, out: Pa
     var inc_cnt: i64 = 0;
 
     while true {
-        let st, name_end, after, ok = core::find_include(cur[..], 0);
+        let st, name_end, after, ok = template_partial_core::find_include(cur[..], 0);
         if !ok {
             break;
         }
