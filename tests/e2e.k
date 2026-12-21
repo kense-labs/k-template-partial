@@ -12,6 +12,17 @@ fn main() {
     assert(template_partial::load_partial(reg, "page", 4, out) == 0);
     assert(out.text[..] == "[Title:K]" && out.includes == 2);
 
+    // New APIs: has_partial, render_inline, update_partial, remove_partial
+    assert(template_partial::has_partial(reg, "sub"));
+    assert(!template_partial::has_partial(reg, "missing"));
+    assert(template_partial::render_inline(reg, "Hi {{> sub}}!", 4, out) == 0);
+    assert(out.text[..] == "Hi K!" && out.includes == 1);
+    assert(template_partial::update_partial(reg, "sub", "K2"));
+    assert(template_partial::load_partial(reg, "page", 4, out) == 0 && out.text[..] == "[Title:K2]");
+    assert(template_partial::remove_partial(reg, "sub"));
+    assert(!template_partial::has_partial(reg, "sub"));
+    assert(template_partial::register_partial(reg, "sub", "K"));
+
     // Cycle caught by depth budget
     let rc_c = template_partial::load_partial(reg, "loop", 3, out);
     assert(rc_c == 2 && template_partial::partial_diagnostic(rc_c) == "recursion_depth_exceeded");

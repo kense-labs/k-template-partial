@@ -3,8 +3,14 @@
 建议导入名为 `template_partial`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-load_partial(input, options) -> Result
-partial_diagnostic(error) -> Diagnostic
+register_partial(reg, name, body) -> bool
+find_def(reg, name) -> i64
+has_partial(reg, name) -> bool
+update_partial(reg, name, body) -> bool
+remove_partial(reg, name) -> bool
+load_partial(reg, entry_name, max_depth, out) -> i64
+render_inline(reg, tpl, max_depth, out) -> i64
+partial_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

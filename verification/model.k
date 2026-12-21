@@ -30,4 +30,19 @@ fn main() {
             idx += 1;
         }
     }
+
+    // Exercise has_partial, render_inline, update_partial, remove_partial
+    var out2 = template_partial::PartialOut { .. };
+    let rc_in = template_partial::render_inline(reg, "[{{> d0}}]", 2, out2);
+    law(idx, true, rc_in == 0, out2.text[..] == "[X]" && out2.includes == 1);
+    idx += 1;
+
+    let upd = template_partial::update_partial(reg, "d0", "Y");
+    let rc_u = template_partial::load_partial(reg, "d1", 2, out2);
+    law(idx, true, upd && rc_u == 0, out2.text[..] == "Y");
+    idx += 1;
+
+    let rem = template_partial::remove_partial(reg, "d0");
+    let gone = !template_partial::has_partial(reg, "d0");
+    law(idx, true, rem && gone, gone);
 }
