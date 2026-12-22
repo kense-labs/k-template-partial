@@ -4,5 +4,12 @@
   "mutant": [
     "if depth > max_depth {",
     "if depth > max_depth + 32 {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 23,
+    "prefix": 22,
+    "previousFull": 20,
+    "previousSource": "bdf552d032f6834cae652e369ca7a7910d0e1d14",
+    "preservedRowsSha256": "335377add70bf875776d5ec449e079afdd507070467d4b63ab8bc164a6b0c21a"
+  }
 }
